@@ -1,0 +1,34 @@
+{
+  "id": "3fa1773a-5870-4e1b-8150-c203fb50f74d",
+  "uuid": "3fa1773a-5870-4e1b-8150-c203fb50f74d",
+  "version": 1,
+  "title": "Giky API Saved Catalog Review",
+  "githubURL": "https://github.com/shisan12323/giky-api-typingmind-catalog-review",
+  "overviewMarkdown": "Compare the recorded rates for one model in two selected [Giky API](https://gikyapi.com/) catalog JSON attachments. Runs locally in the plugin sandbox, with networking disabled and no Giky API key. Each snapshot may be up to 2 MiB. The plugin compares unambiguous rows in the same currency and reports any separately recorded input-image fees. This is for quote review, not for running media generation.",
+  "authenticationType": "AUTH_TYPE_NONE",
+  "permissions": ["read_chat_attachments"],
+  "pluginFunctions": [
+    {
+      "id": "5117ffa4-eb24-4464-9e06-45f93c64a9b8",
+      "name": "Compare Giky catalog rates",
+      "implementationType": "javascript",
+      "codeFile": "functions/compare-giky-catalog.js",
+      "networkAccess": false,
+      "outputType": "respond_to_ai",
+      "openaiSpec": {
+        "name": "compare_giky_catalog",
+        "description": "Compare two user-selected Giky API catalog JSON snapshots for an exact model slug. Use the older snapshot as previous and the newer snapshot as current. Report recorded rate and input-image fee changes for the same pricing conditions.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "model": {"type": "string", "description": "Exact catalog model slug"},
+            "previous": {"type": "typingmind-attachment", "description": "Older Giky API catalog JSON snapshot"},
+            "current": {"type": "typingmind-attachment", "description": "Newer Giky API catalog JSON snapshot"}
+          },
+          "required": ["model", "previous", "current"],
+          "additionalProperties": false
+        }
+      }
+    }
+  ]
+}
